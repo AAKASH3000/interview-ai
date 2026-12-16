@@ -74,13 +74,41 @@ async function loginUserController(req,res){
     const user = await userModel.findOne({email});
 
     if(!user){
-        res.status(401).json({message:""})
+        return res.status(404).json({message:"Invalid email or password"});
     }
+
+    const hash = await bcrypt.hash(password,10);
+
+    const isPasswordvalid = user.password === hash ;
+
+    if(!isPasswordvalid){
+        return res.status(400).json({message:"Invalid email or password"});
+    }
+
+    const token = jwt.sign(
+        {id:user._id},
+        process.env.JWT_SECRET,
+        {expiredIn:"1d"}
+    )
+
+    res.cookie("token",token);
+
+    res.status(200).json(
+        {
+            message:"User logged in successfully",
+            user:{
+                id:user._id,
+                username:user.username,
+                email:user.email
+            }
+        }
+    )
 
 }
 
 
 
 module.exports ={
-    registerUserController
+    registerUserController,
+    loginUserController
 }
