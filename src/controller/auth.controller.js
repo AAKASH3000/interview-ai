@@ -1,0 +1,86 @@
+const userModel = require("../models/user.model");
+const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
+const cookieParser = require("cookie-parser");
+
+
+/**
+ * @name registerUserController
+ * @description register a new user, expects username, email and password in the request body
+ * @access Public
+ */
+async function registerUserController(req,res){
+    const {username, email, password} = req.body ;
+    
+    if(!username || !email || !password){
+        return req.status(400).jason({message:"All fields are required"});
+    }
+
+    const isAlreadyExists = userModel.findOne(
+        {
+            $or:[
+                {username},
+                {email}
+            ]
+        }
+    )
+
+    if(isAlreadyExists){
+        return res.status(409).json({message:"User already registered"});
+    }
+
+    const hash = await bcrypt.hash(password,10); 
+    
+    const user = await userModel.create({
+        username,
+        email,
+        password:hash
+    });
+
+    const token = jwt.sign(
+        {id:user._id},
+        process.env.JWT_SECRET,
+        {expiresIn:"1d"}
+    )
+
+    res.cookie("token", token);
+    
+    res.status(201).json({
+        message:"User registered successfully",
+        user: {
+            id: user._id,
+            username : user.username,
+            email : user.email
+        }
+    })
+
+
+}
+
+
+/**
+ * @name loginUserController
+ * @description login a user, expects username, email and password in the request body
+ * @access Public
+ */
+
+async function loginUserController(req,res){
+    const {email, password} = req.body;
+
+    if(!email || !password){
+        res.status(400).json({message:"All fields are required"})
+    }
+
+    const user = await userModel.findOne({email});
+
+    if(!user){
+        res.status(401).json({message:""})
+    }
+
+}
+
+
+
+module.exports ={
+    registerUserController
+}
