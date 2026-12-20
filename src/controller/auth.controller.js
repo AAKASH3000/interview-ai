@@ -1,7 +1,8 @@
 const userModel = require("../models/user.model");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
-const cookieParser = require("cookie-parser");
+const tokenBlackListModel = require("../models/blacklist.model")
+
 
 
 /**
@@ -13,10 +14,10 @@ async function registerUserController(req,res){
     const {username, email, password} = req.body ;
     
     if(!username || !email || !password){
-        return req.status(400).jason({message:"All fields are required"});
+        return res.status(400).json({message:"All fields are required"});
     }
 
-    const isAlreadyExists = userModel.findOne(
+    const isAlreadyExists = await userModel.findOne(
         {
             $or:[
                 {username},
@@ -38,7 +39,7 @@ async function registerUserController(req,res){
     });
 
     const token = jwt.sign(
-        {id:user._id},
+        {id:user._id, username:user.username},
         process.env.JWT_SECRET,
         {expiresIn:"1d"}
     )
@@ -67,9 +68,11 @@ async function registerUserController(req,res){
 async function loginUserController(req,res){
     const {email, password} = req.body;
 
-    if(!email || !password){
-        res.status(400).json({message:"All fields are required"})
-    }
+    if (!email || !password) {
+    return res.status(400).json({
+        message: "All fields are required"
+    });
+}
 
     const user = await userModel.findOne({email});
 
@@ -77,18 +80,16 @@ async function loginUserController(req,res){
         return res.status(404).json({message:"Invalid email or password"});
     }
 
-    const hash = await bcrypt.hash(password,10);
-
-    const isPasswordvalid = user.password === hash ;
+    const isPasswordvalid = await bcrypt.compare(password, user.password);
 
     if(!isPasswordvalid){
         return res.status(400).json({message:"Invalid email or password"});
     }
 
     const token = jwt.sign(
-        {id:user._id},
+        {id:user._id,username:user.username},
         process.env.JWT_SECRET,
-        {expiredIn:"1d"}
+        {expiresIn:"1d"}
     )
 
     res.cookie("token",token);
@@ -107,8 +108,49 @@ async function loginUserController(req,res){
 }
 
 
+/**
+ * @name logoutUserController
+ * @description clear token from user cookie and add the tokrn in blacklist
+ * @access Public
+ */
+
+async function logoutUserController(req,res) {
+    const token = req.cookies.token;
+
+    if(token){
+         await tokenBlackListModel.create(
+            {
+                token
+            }
+        )  
+    }
+
+    res.clearCookie("token");
+
+    res.status(200).json({
+        message:"User logged out successfuully"
+    });
+
+    
+
+
+}
+
+
+/**
+ * @name getMeController
+ * @description get the current logged in user details.
+ * @access Private
+ */
+async function getMeController (req,res){
+
+    
+}
+
+
 
 module.exports ={
     registerUserController,
-    loginUserController
+    loginUserController,
+    logoutUserController
 }
