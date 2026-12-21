@@ -1,13 +1,20 @@
 import React from 'react';
+import {useNavigate, Link } from 'react-router';
+
 import "../auth.form.scss";
 
 function Login() {
+
+    function handleSubmit(e){
+        e.preventDefault();
+    }
+
   return (
     <main>
         <div className="form-container">
             <h1>Login</h1>
 
-            <form >
+            <form onSubmit={handleSubmit} >
 
                 <div className="input-group">
                     <label htmlFor="email">Email</label>
@@ -20,6 +27,8 @@ function Login() {
 
                 <button className='button primary-button' >submit</button>
             </form>
+
+            <p>Don't have an account? <Link to={"/register"}>Register</Link></p>
         </div>
     </main>
   )
