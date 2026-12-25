@@ -14,7 +14,7 @@ function Login() {
 
     async function handleSubmit(e){
         e.preventDefault();
-        handleLogin({email,password});
+        await handleLogin({email,password});
     }
 
     if(loading){
