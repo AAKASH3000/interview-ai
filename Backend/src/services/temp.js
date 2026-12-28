@@ -199,3 +199,4 @@ Round 4: HR Interview
 `;
 
 
+module.exports = {resume, selfDescription, jobDescription};

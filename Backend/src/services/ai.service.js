@@ -1,16 +1,13 @@
 const  { GoogleGenAI } =  require("@google/genai");
+const {z} = require("zod");
+const {zodToJsonToSchema} = require("zod-to-json-schema");
 
 const ai = new GoogleGenAI({
     apiKey: process.env.GOOGLE_GENAI_API_KEY
 });
 
-async function invokeGeminiAi(){
-    const response = await ai.models.generateContent({
-        model:"gemini-3.5-flash-lite",
-        contents:"hello gemini ! Explain what is interview"
-    });
-    console.log(response.text);
- 
+async function generateInterviewReport({resume, selfDescription, jobDescription}){
+    
 }
 
 module.exports =  invokeGeminiAi;
