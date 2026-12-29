@@ -1,6 +1,7 @@
 const express = require("express");
 const authMiddleware = require("../middlewares/auth.middleware")
-
+const interviewController =  require("../controller/interview.controller");
+const upload = require("../middlewares/file.middleware")
 
 const interviewRouter = express.Router();
 
@@ -9,7 +10,7 @@ const interviewRouter = express.Router();
  * @description : generated new interview report on the basis of user self description, resume, jobdiscription
  * @access : private
  */
-interviewRouter.post("/",authMiddleware.authUser,interviewController.genreteInterviewReportController);
+interviewRouter.post("/",authMiddleware.authUser, upload.single("resume") ,interviewController.generateInterViewReportController);
 
 
 module.exports = interviewRouter;
