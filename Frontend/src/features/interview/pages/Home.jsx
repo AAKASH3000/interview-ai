@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "../style/home.scss";
 import { useInterview } from "../hooks/useInterview.js";
+import { useAuth } from "../../auth/hooks/useAuth.js";
 import {useNavigate} from 'react-router';
 
 const MAX_JD_LENGTH = 5000;
@@ -21,6 +22,9 @@ const Home = () => {
     const navigate = useNavigate();
 
     const {loading, genereteReport, reports, getReports} = useInterview();
+    const { handleLogout } = useAuth();
+    const [isLoggingOut, setIsLoggingOut] = useState(false);
+    
 
     useEffect(() => {
         getReports();
@@ -47,6 +51,16 @@ const Home = () => {
         }
     };
 
+
+    const onLogout =async()=>{
+        try {
+            await handleLogout();
+            navigate("/login");
+        } catch (error) {
+            console.log(error);
+        }
+    }
+    
     const handleFileSelect = (file) => {
         if (!file) return;
         setResumeFile(file);
@@ -131,6 +145,31 @@ const Home = () => {
                     />
                 ))}
             </div>
+
+            {/* Top Action Bar */}
+            <header className="home-topbar">
+                <button
+                    type="button"
+                    className="home-topbar__logout-btn"
+                    onClick={onLogout}
+                    disabled={isLoggingOut}
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                        <polyline points="16 17 21 12 16 7" />
+                        <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                    <span>{isLoggingOut ? "Logging out..." : "Logout"}</span>
+                </button>
+            </header>
 
             <main className="home">
                 {/* Hero Header */}
