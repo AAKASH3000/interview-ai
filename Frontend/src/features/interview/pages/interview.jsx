@@ -62,6 +62,8 @@ const Interview = () => {
     const { report, getReportById, loading, getResumePdf } = useInterview()
     const { interviewId } = useParams()
 
+
+    //to handle refresh problem
     useEffect(() => {
         if (interviewId) {
             getReportById(interviewId)
