@@ -1,0 +1,596 @@
+// Design tokens matching PrepPulse AI dark theme
+$cta-magenta: #d81b60;
+$on-cta-magenta: #ffffff;
+$accent-violet: #a855f7;
+
+$bg-canvas: #0b0e15;
+$surface-low: #141720;
+$surface-container: #1b1f2a;
+$surface-high: #252a38;
+
+$border-subtle: #262a36;
+$border-dashed: #475569;
+
+$text-primary: #f1f5f9;
+$text-muted: #94a3b8;
+
+$badge-bg: #3b1124;
+$badge-text: #ff869d;
+
+$info-bg: #141d33;
+$info-border: #253659;
+$info-text: #cbd5e1;
+$info-icon: #60a5fa;
+
+$font-display: "Mulish", system-ui, -apple-system, sans-serif;
+$font-body: "Instrument Sans", system-ui, -apple-system, sans-serif;
+$font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, monospace;
+
+$radius-sm: 6px;
+$radius-btn: 10px;
+$radius-md: 12px;
+$radius-lg: 16px;
+$radius-full: 9999px;
+
+$transition-fast: 150ms ease-out;
+
+.home-page {
+    position: relative;
+    overflow-x: hidden;
+    min-height: 100vh;
+    width: 100%;
+    background-color: $bg-canvas;
+    color: $text-primary;
+    font-family: $font-body;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 32px 16px;
+    -webkit-font-smoothing: antialiased;
+
+    ::selection {
+        background-color: $cta-magenta;
+        color: $on-cta-magenta;
+    }
+
+    @media (min-width: 768px) {
+        padding: 48px 32px;
+    }
+}
+
+.snowfall {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+
+    &__flake {
+        position: absolute;
+        top: -12px;
+        border-radius: $radius-full;
+        background-color: #e2e8f0;
+        will-change: transform;
+        animation-name: snowfall-drop;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+    }
+}
+
+@keyframes snowfall-drop {
+    0% {
+        transform: translate3d(0, -10px, 0);
+    }
+    25% {
+        transform: translate3d(var(--snow-drift, 24px), 26vh, 0);
+    }
+    50% {
+        transform: translate3d(calc(var(--snow-drift, 24px) * -0.5), 54vh, 0);
+    }
+    75% {
+        transform: translate3d(calc(var(--snow-drift, 24px) * 0.8), 80vh, 0);
+    }
+    100% {
+        transform: translate3d(0, calc(100vh + 20px), 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snowfall {
+        display: none;
+    }
+}
+
+.home {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1040px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    &__header {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    &__title {
+        font-family: $font-display;
+        font-size: 28px;
+        line-height: 36px;
+        letter-spacing: -0.25px;
+        font-weight: 800;
+        color: $text-primary;
+        text-wrap: balance;
+
+        @media (min-width: 768px) {
+            font-size: 40px;
+            line-height: 48px;
+            letter-spacing: -0.5px;
+        }
+    }
+
+    &__title-gradient {
+        background: linear-gradient(90deg, $cta-magenta 0%, $accent-violet 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    &__subtitle {
+        font-family: $font-body;
+        font-size: 14px;
+        line-height: 22px;
+        font-weight: 400;
+        color: $text-muted;
+        max-width: 448px;
+        text-wrap: pretty;
+    }
+
+    &__card {
+        width: 100%;
+        border-radius: $radius-lg;
+        background-color: $surface-low;
+        border: 1px solid $border-subtle;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+
+        @media (min-width: 768px) {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    &__column {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        @media (min-width: 768px) {
+            padding: 32px;
+        }
+
+        &--right {
+            border-top: 1px solid $border-subtle;
+
+            @media (min-width: 768px) {
+                border-top: none;
+                border-left: 1px solid $border-subtle;
+            }
+        }
+    }
+
+    &__column-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    &__column-title-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    &__column-title {
+        font-family: $font-display;
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 700;
+        color: $text-primary;
+    }
+
+    &__icon {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+
+        &--accent {
+            color: $cta-magenta;
+        }
+
+        &--info {
+            color: $info-icon;
+            margin-top: 1px;
+        }
+    }
+
+    &__badge {
+        padding: 4px 8px;
+        border-radius: $radius-sm;
+        background-color: $badge-bg;
+        color: $badge-text;
+        font-family: $font-body;
+        font-size: 12px;
+        line-height: 16px;
+        letter-spacing: 0.2px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    &__textarea-wrapper {
+        position: relative;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__textarea {
+        width: 100%;
+        padding: 16px;
+        border-radius: $radius-md;
+        background-color: $surface-container;
+        border: 1px solid $border-subtle;
+        color: $text-primary;
+        font-family: $font-body;
+        font-size: 14px;
+        line-height: 22px;
+        font-weight: 400;
+        resize: none;
+        outline: none;
+        transition: border-color $transition-fast, box-shadow $transition-fast;
+
+        &::placeholder {
+            color: $text-muted;
+        }
+
+        &:focus {
+            border-color: $cta-magenta;
+            box-shadow: 0 0 0 1px $cta-magenta;
+        }
+
+        &--jd {
+            flex: 1;
+            min-height: 340px;
+            padding-bottom: 44px;
+
+            @media (min-width: 768px) {
+                min-height: 390px;
+            }
+        }
+
+        &--self {
+            min-height: 112px;
+        }
+    }
+
+    &__char-count {
+        position: absolute;
+        bottom: 8px;
+        right: 8px;
+        padding: 4px 8px;
+        border-radius: $radius-sm;
+        background-color: $surface-high;
+        border: 1px solid $border-subtle;
+        pointer-events: none;
+
+        span {
+            font-family: $font-mono;
+            font-size: 12px;
+            line-height: 16px;
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+            color: $text-muted;
+        }
+    }
+
+    &__field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    &__label-row {
+        display: flex;
+        align-items: baseline;
+        gap: 4px;
+    }
+
+    &__label {
+        font-family: $font-body;
+        font-size: 12px;
+        line-height: 16px;
+        letter-spacing: 0.2px;
+        font-weight: 600;
+        color: $text-primary;
+    }
+
+    &__label-hint {
+        font-family: $font-body;
+        font-size: 12px;
+        line-height: 16px;
+        letter-spacing: 0.2px;
+        font-weight: 600;
+        color: $badge-text;
+    }
+
+    &__dropzone {
+        position: relative;
+        padding: 24px;
+        border-radius: $radius-md;
+        background-color: $surface-container;
+        border: 1px dashed $border-dashed;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 8px;
+        transition: border-color $transition-fast, box-shadow $transition-fast;
+
+        &:hover,
+        &--dragging {
+            border-color: $cta-magenta;
+        }
+
+        &:focus-within {
+            box-shadow: 0 0 0 2px $cta-magenta;
+        }
+    }
+
+    &__sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    &__dropzone-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: $radius-full;
+        background-color: $badge-bg;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__dropzone-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+    }
+
+    &__dropzone-primary {
+        font-family: $font-body;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 600;
+        color: $text-primary;
+    }
+
+    &__dropzone-secondary {
+        font-family: $font-body;
+        font-size: 12px;
+        line-height: 18px;
+        font-weight: 400;
+        color: $text-muted;
+    }
+
+    &__file-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        max-width: 100%;
+        padding: 4px 12px;
+        border-radius: $radius-sm;
+        background-color: $surface-high;
+        border: 1px solid $border-subtle;
+    }
+
+    &__file-name {
+        font-family: $font-body;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 600;
+        color: $text-primary;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__file-remove {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        padding: 2px;
+        cursor: pointer;
+        color: $text-muted;
+        transition: color $transition-fast;
+
+        svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        &:hover {
+            color: $text-primary;
+        }
+    }
+
+    &__divider {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 4px 0;
+    }
+
+    &__divider-line {
+        height: 1px;
+        flex: 1;
+        background-color: $border-subtle;
+    }
+
+    &__divider-text {
+        font-family: $font-body;
+        font-size: 12px;
+        line-height: 16px;
+        letter-spacing: 0.2px;
+        font-weight: 600;
+        color: $text-muted;
+    }
+
+    &__info {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 16px;
+        border-radius: $radius-md;
+        background-color: $info-bg;
+        border: 1px solid $info-border;
+        color: $info-text;
+    }
+
+    &__info-text {
+        font-family: $font-body;
+        font-size: 12px;
+        line-height: 18px;
+        font-weight: 400;
+        color: $info-text;
+
+        strong {
+            font-weight: 600;
+            color: $text-primary;
+        }
+    }
+
+    &__card-footer {
+        padding: 16px 24px;
+        border-top: 1px solid $border-subtle;
+        background-color: $surface-low;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+
+        @media (min-width: 640px) {
+            flex-direction: row;
+        }
+
+        @media (min-width: 768px) {
+            padding: 16px 32px;
+        }
+    }
+
+    &__meta {
+        font-family: $font-body;
+        font-size: 12px;
+        line-height: 18px;
+        font-weight: 400;
+        color: $text-muted;
+    }
+
+    &__submit-btn {
+        width: 100%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 14px 24px;
+        border: none;
+        border-radius: $radius-btn;
+        background-color: $cta-magenta;
+        color: $on-cta-magenta;
+        font-family: $font-body;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 10px 15px -3px rgba(216, 27, 96, 0.25),
+            0 4px 6px -4px rgba(216, 27, 96, 0.25);
+        transition: filter $transition-fast, transform $transition-fast;
+
+        @media (min-width: 640px) {
+            width: auto;
+        }
+
+        &:hover {
+            filter: brightness(1.1);
+        }
+
+        &:active {
+            transform: scale(0.99);
+        }
+
+        &:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 2px $cta-magenta, 0 0 0 4px rgba($cta-magenta, 0.25);
+        }
+    }
+}
+
+.home-footer {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+
+    &__link {
+        font-family: $font-body;
+        font-size: 12px;
+        line-height: 18px;
+        font-weight: 400;
+        color: $text-muted;
+        text-decoration: none;
+        transition: color $transition-fast;
+
+        &:hover {
+            color: $text-primary;
+        }
+    }
+}
