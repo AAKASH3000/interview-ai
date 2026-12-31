@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "../style/home.scss";
 import { useInterview } from "../hooks/useInterview.js";
 import {useNavigate} from 'react-router';
@@ -20,7 +20,11 @@ const Home = () => {
 
     const navigate = useNavigate();
 
-    const {loading, genereteReport, reports} = useInterview();
+    const {loading, genereteReport, reports, getReports} = useInterview();
+
+    useEffect(() => {
+        getReports();
+    }, []);
 
     const [jobDescription, setJobDescription] = useState("");
     const [selfDescription, setSelfDescription] = useState("");
@@ -362,23 +366,50 @@ const Home = () => {
                         </footer>
                     </form>
                 </section>
-            </main>
 
-            {/* Recent Reports List */}
-            {reports.length > 0 && (
-                <section className='recent-reports'>
-                    <h2>My Recent Interview Plans</h2>
-                    <ul className='reports-list'>
-                        {reports.map(report => (
-                            <li key={report._id} className='report-item' onClick={() => navigate(`/interview/${report._id}`)}>
-                                <h3>{report.title || 'Untitled Position'}</h3>
-                                <p className='report-meta'>Generated on {new Date(report.createdAt).toLocaleDateString()}</p>
-                                <p className={`match-score ${report.matchScore >= 80 ? 'score--high' : report.matchScore >= 60 ? 'score--mid' : 'score--low'}`}>Match Score: {report.matchScore}%</p>
-                            </li>
-                        ))}
-                    </ul>
-                </section>
-            )}
+                {/* Recent Reports List */}
+                {reports?.length > 0 && (
+                    <section className="recent-reports" aria-label="My Recent Interview Plans">
+                        <div className="recent-reports__header">
+                            <h2>My Recent Interview Plans</h2>
+                            <span className="recent-reports__count">{reports.length}</span>
+                        </div>
+                        <ul className="reports-list">
+                            {reports.map((report) => (
+                                <li
+                                    key={report._id}
+                                    className="report-item"
+                                    role="button"
+                                    tabIndex={0}
+                                    onClick={() => navigate(`/interview/${report._id}`)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === "Enter" || e.key === " ") {
+                                            e.preventDefault();
+                                            navigate(`/interview/${report._id}`);
+                                        }
+                                    }}
+                                >
+                                    <h3>{report.title || "Untitled Position"}</h3>
+                                    <p className="report-meta">
+                                        Generated on {new Date(report.createdAt).toLocaleDateString()}
+                                    </p>
+                                    <p
+                                        className={`match-score ${
+                                            report.matchScore >= 80
+                                                ? "score--high"
+                                                : report.matchScore >= 60
+                                                ? "score--mid"
+                                                : "score--low"
+                                        }`}
+                                    >
+                                        Match Score: {report.matchScore}%
+                                    </p>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                )}
+            </main>
 
             {/* Page Footer */}
             <footer className="home-footer">
