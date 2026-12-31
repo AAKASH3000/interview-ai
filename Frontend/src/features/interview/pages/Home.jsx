@@ -35,11 +35,13 @@ const Home = () => {
     const jdInputRef = useRef(null);
     const selfDescInputRef = useRef(null);
 
-    const handleGenerateReport = async () =>{
-        const resumeFile = resumeInputRef.current.files[0];
-        const data = await genereteReport({jobDescription, selfDescription, resumeFile});
-        navigate(`/interview/${data._id}`);
-    }
+    const handleGenerateReport = async () => {
+        const file = resumeFile || resumeInputRef.current?.files?.[0];
+        const data = await genereteReport({ jobDescription, selfDescription, resumeFile: file });
+        if (data?._id) {
+            navigate(`/interview/${data._id}`);
+        }
+    };
 
     const handleFileSelect = (file) => {
         if (!file) return;
@@ -56,8 +58,8 @@ const Home = () => {
         e.preventDefault();
         e.stopPropagation();
         setResumeFile(null);
-        if (fileInputRef.current) {
-            fileInputRef.current.value = "";
+        if (resumeInputRef.current) {
+            resumeInputRef.current.value = "";
         }
     };
 
@@ -78,7 +80,7 @@ const Home = () => {
         handleFileSelect(file);
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
         if (!jobDescription.trim()) {
@@ -93,13 +95,15 @@ const Home = () => {
         }
 
         setStatusMessage(null);
-        // API & Hook layer integration will be wired here in the next step.
+        await handleGenerateReport();
     };
 
-    if(loading){
-        <main className="Loading-screen">
-            <h1>Loading your interview plan...</h1>
-        </main>
+    if (loading) {
+        return (
+            <main className="Loading-screen">
+                <h1>Loading your interview plan...</h1>
+            </main>
+        );
     }
 
     return (
@@ -344,7 +348,7 @@ const Home = () => {
                                 AI-Powered Strategy Generation • Approx 30s
                             </span>
 
-                            <button onClick={handleGenerateReport} type="submit" className="home__submit-btn">
+                            <button type="submit" className="home__submit-btn">
                                 <svg
                                     className="home__icon"
                                     viewBox="0 0 24 24"

@@ -1,8 +1,8 @@
 import axios from "axios";
 
 const api = axios.create({
-    baseUrl: "http://localhost:3000",
-    withCredentials:true
+    baseURL: "http://localhost:3000",
+    withCredentials: true
 });
 
 /**
@@ -16,9 +16,11 @@ export async function generateInterviewReport({ jobDescription, selfDescription,
             const formData = new FormData()
             formData.append("jobDescription", jobDescription)
             formData.append("selfDescription", selfDescription)
-            formData.append("resume", resumeFile)
+            if (resumeFile) {
+                formData.append("resume", resumeFile)
+            }
 
-            const response = await api.post("/api/interview/", formData, {
+            const response = await api.post("/api/interview/", formData,{
                 headers: {
                     "Content-Type": "multipart/form-data"
                 }
@@ -28,6 +30,7 @@ export async function generateInterviewReport({ jobDescription, selfDescription,
 
      } catch (error) {
        console.log(error.response?.data?.message || error.message);
+       throw error;
    }
 }
 
@@ -44,6 +47,7 @@ export async function getInterviewReportById(interviewId){
 
     } catch (error) {
         console.log(error.response?.data?.message || error.message);
+        throw error;
     }
 }
 
@@ -60,6 +64,7 @@ export async function getAllInterviewReports(){
 
     } catch (error) {
         console.log(error.response?.data?.message || error.message);
+        throw error;
     }
 }
 

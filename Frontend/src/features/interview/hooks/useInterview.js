@@ -13,49 +13,48 @@ export const useInterview = () =>{
     const {loading, setLoading, report, setReport, reports, setReports} = context;
 
 
-    const genereteReport = async( jobDescription, selfDescription, resumeFile) =>{
-    
+    const genereteReport = async ({ jobDescription, selfDescription, resumeFile }) => {
+
         setLoading(true);
         let response = null;
         try {
-            response = await generateInterviewReport({jobDescription,selfDescription,resumeFile});
-            setReport(response.interviewReport);
-
+            response = await generateInterviewReport({ jobDescription, selfDescription, resumeFile });
+            setReport(response?.interviewReport ?? null);
         } catch (error) {
-            console.log(error)
-        }finally{
+            console.log(error);
+        } finally {
             setLoading(false);
         }
 
-        return response.interviewReport;
+        return response?.interviewReport ?? null;
     }
 
-    const getReportById = async(interviewId)=>{
+    const getReportById = async (interviewId) => {
         setLoading(true);
         let response = null;
         try {
             response = await getInterviewReportById(interviewId);
-            setReport(response.interviewReport);
+            setReport(response?.interviewReport ?? null);
         } catch (error) {
-            console.log(error)
-        }finally{
-            setLoading(false)
+            console.log(error);
+        } finally {
+            setLoading(false);
         }
-        return response.interviewReport;
+        return response?.interviewReport ?? null;
     }
 
-    const getReports = async()=>{
+    const getReports = async () => {
         setLoading(true);
         let response = null;
         try {
-            const response = await getAllInterviewReports();
-            setReports(response.interviewReport);
+            response = await getAllInterviewReports();
+            setReports(response?.interviewReports ?? []);
         } catch (error) {
-            console.log(error)
-        }finally{
-            setLoading(false)
+            console.log(error);
+        } finally {
+            setLoading(false);
         }
-        return response.interviewReport;
+        return response?.interviewReports ?? [];
     }
 
     return {loading, report, reports, genereteReport,getReportById, getReports}
